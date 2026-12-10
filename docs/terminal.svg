@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+  <defs>
+    <clipPath id="win"><rect x="0.5" y="0.5" width="899" height="499" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#win)">
+    <rect width="900" height="500" fill="#0c0c0c"/>
+    <rect width="900" height="40" fill="#1f1f1f"/>
+    <path d="M12,40 V14 A6,6 0 0 1 18,8 H230 A6,6 0 0 1 236,14 V40 Z" fill="#0c0c0c"/>
+    <g transform="translate(24,16)">
+      <rect width="16" height="16" rx="3" fill="#012456"/>
+      <path d="M4,4.5 L9,8 L4,11.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9.5,12 H13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <text x="50" y="29" fill="#ffffff" font-family="Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5">Windows PowerShell</text>
+    <path d="M212,20 L220,28 M220,20 L212,28" stroke="#9a9a9a" stroke-width="1.2"/>
+    <path d="M252,24 H262 M257,19 V29" stroke="#9a9a9a" stroke-width="1.2"/>
+    <g stroke="#cfcfcf" stroke-width="1" fill="none">
+      <path d="M770,24 H780"/>
+      <rect x="815" y="19" width="10" height="10"/>
+      <path d="M860,19 L870,29 M870,19 L860,29"/>
+    </g>
+
+    <g font-family="Cascadia Mono, Cascadia Code, Consolas, SFMono-Regular, Menlo, monospace" font-size="14">
+      <text x="20" y="72"><tspan fill="#cccccc">PS C:\&gt; </tspan><tspan fill="#f9f1a5">irm</tspan><tspan fill="#cccccc"> https://raw.githubusercontent.com/derthert/SpotifyNotch/main/install.ps1 | </tspan><tspan fill="#f9f1a5">iex</tspan></text>
+      <text x="37" y="112" fill="#ffffff" font-weight="bold">Installing SpotifyNotch</text>
+      <text x="37" y="132" fill="#767676">-----------------------</text>
+      <text x="37" y="152" fill="#61d6d6">-&gt; Checking for the .NET 8 Desktop Runtime</text>
+      <text x="37" y="172" fill="#16c60c">[+] .NET 8 Desktop Runtime is already installed</text>
+      <text x="37" y="192" fill="#61d6d6">-&gt; Downloading the latest release</text>
+      <text x="37" y="212" fill="#61d6d6">-&gt; Installing to C:\Users\you\AppData\Local\SpotifyNotch</text>
+      <text x="37" y="232" fill="#16c60c">[+] Files copied</text>
+      <text x="37" y="252" fill="#16c60c">[+] Added the `spotifynotch` command</text>
+      <text x="37" y="272" fill="#16c60c">[+] Will start automatically with Windows</text>
+      <text x="37" y="292" fill="#16c60c">[+] SpotifyNotch 1.0.1 is running</text>
+      <text x="20" y="332"><tspan fill="#cccccc">PS C:\&gt; </tspan><tspan fill="#f9f1a5">spotifynotch</tspan><tspan fill="#cccccc"> status</tspan></text>
+      <text x="37" y="372" fill="#ffffff">SpotifyNotch</text>
+      <text x="37" y="392" fill="#cccccc">Version<tspan x="138">: 1.0.1</tspan></text>
+      <text x="37" y="412" fill="#cccccc">Status<tspan x="138">: running</tspan></text>
+      <text x="37" y="432" fill="#cccccc">Autostart<tspan x="138">: on</tspan></text>
+      <text x="20" y="472"><tspan fill="#cccccc">PS C:\&gt; </tspan><tspan fill="#cccccc">_</tspan></text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="499" rx="10" fill="none" stroke="#3a3a3a"/>
+</svg>

@@ -6,6 +6,8 @@
 
 The current track always sits at the top center of your screen. Hover over it and it expands with album art, a seek bar and playback controls.
 
+<img src="docs/hero.svg" alt="SpotifyNotch expanded at the top of a Windows desktop, showing album art, track info, a seek bar and playback controls" width="100%">
+
 [![Release](https://img.shields.io/github/v/release/derthert/SpotifyNotch?style=flat-square&color=1DB954)](https://github.com/derthert/SpotifyNotch/releases/latest)
 [![Build](https://img.shields.io/github/actions/workflow/status/derthert/SpotifyNotch/release.yml?style=flat-square)](https://github.com/derthert/SpotifyNotch/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
@@ -30,6 +32,8 @@ or in **CMD**:
 ```cmd
 powershell -NoProfile -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/derthert/SpotifyNotch/main/install.ps1 | iex"
 ```
+
+<img src="docs/terminal.svg" alt="Terminal output of the one-command install followed by spotifynotch status" width="720">
 
 The installer:
 
@@ -58,6 +62,8 @@ After installing, open a **new terminal**. Everything is managed with `spotifyno
 | `spotifynotch help` | List all commands |
 
 ## Features
+
+<img src="docs/collapsed.svg" alt="SpotifyNotch collapsed: a small black notch with album art, track title and an equalizer" width="100%">
 
 - **Collapsed:** a black notch stuck to the top edge with rounded bottom corners and curved "ears", showing a small cover, the track title and an equalizer while music plays.
 - **Expanded (on hover):** springs open with a large cover, title, artist, album and a soft blurred backdrop of the art.
@@ -104,6 +110,7 @@ $env:SPOTIFYNOTCH_ZIP = "$PWD\dist\SpotifyNotch-win-x64.zip"; ./install.ps1
 ### Project layout
 
 ```
+docs/              README images
 src/               WPF app (C#, .NET 8)
 scripts/           The `spotifynotch` command (cmd + PowerShell)
 install.ps1        One-command installer

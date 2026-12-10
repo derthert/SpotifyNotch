@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="220" viewBox="0 0 1200 220">
+  <defs>
+    <clipPath id="screen"><rect width="1200" height="220" rx="18"/></clipPath>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.55" stop-color="#241a5c"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+    <filter id="blob" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+
+    <linearGradient id="cv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a5a"/>
+      <stop offset="0.45" stop-color="#ff4f9a"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe58a"/>
+      <stop offset="1" stop-color="#ff6a5a"/>
+    </linearGradient>
+    <symbol id="cover" viewBox="0 0 72 72">
+      <rect width="72" height="72" fill="url(#cv)"/>
+      <circle cx="36" cy="40" r="17" fill="url(#sun)"/>
+      <rect x="0" y="44" width="72" height="28" fill="#24093f"/>
+      <path d="M0,50 H72 M0,57 H72 M0,65 H72 M36,44 L-6,72 M36,44 L14,72 M36,44 L58,72 M36,44 L78,72"
+            stroke="#ff5ea8" stroke-width="1" opacity="0.7" fill="none"/>
+    </symbol>
+    <clipPath id="miniClip"><rect x="25" y="5" width="22" height="22" rx="6"/></clipPath>
+    <filter id="notchShadow" x="-20%" y="-50%" width="140%" height="250%">
+      <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#screen)">
+    <rect width="1200" height="220" fill="url(#wall)"/>
+    <g filter="url(#blob)" opacity="0.75">
+      <circle cx="160" cy="220" r="150" fill="#db2777"/>
+      <circle cx="1060" cy="40" r="170" fill="#0891b2"/>
+      <circle cx="700" cy="260" r="130" fill="#7c3aed"/>
+    </g>
+
+    <!-- Collapsed notch, 2x -->
+    <g transform="translate(342,0) scale(2)" font-family="Segoe UI Variable Display, Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+      <g filter="url(#notchShadow)" fill="#000">
+        <path d="M0,0 L14,0 L14,14 A14,14 0 0 0 0,0 Z"/>
+        <path d="M244,0 L258,0 A14,14 0 0 0 244,14 Z"/>
+        <path d="M14,0 H244 V18 A16,16 0 0 1 228,34 H30 A16,16 0 0 1 14,18 Z"/>
+      </g>
+      <g clip-path="url(#miniClip)"><use xlink:href="#cover" x="25" y="5" width="22" height="22"/></g>
+      <text x="56" y="20.5" fill="#fff" font-size="12" font-weight="600">Midnight Drive</text>
+      <g fill="#f579b5">
+        <rect x="211" y="12.2" width="3" height="7.7" rx="1.5"/>
+        <rect x="216" y="9" width="3" height="14" rx="1.5"/>
+        <rect x="221" y="13.6" width="3" height="4.9" rx="1.5"/>
+        <rect x="226" y="10.4" width="3" height="11.2" rx="1.5"/>
+      </g>
+    </g>
+
+    <!-- Cursor heading toward the notch -->
+    <g transform="translate(700,120) rotate(-8)">
+      <path d="M0,0 L0,26 L7,20 L12,31 L17,29 L12,18 L21,18 Z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
