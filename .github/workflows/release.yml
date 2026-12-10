@@ -1,0 +1,62 @@
+name: Build & Release
+
+# Publishes a release for the csproj <Version> if it does not exist yet.
+# A release whose tag is no longer in main's history is rebuilt from the current commit.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Read version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = ([xml](Get-Content src/SpotifyNotch.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build package
+        shell: pwsh
+        run: ./build.ps1 -Version "${{ steps.ver.outputs.version }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpotifyNotch-win-x64
+          path: dist/SpotifyNotch-win-x64.zip
+
+      - name: Publish release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v${{ steps.ver.outputs.version }}"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            $sha = git rev-list -n 1 $tag 2>$null
+            git merge-base --is-ancestor $sha HEAD 2>$null
+            if ($sha -and $LASTEXITCODE -eq 0) {
+              Write-Host "$tag already exists, skipping."
+              exit 0
+            }
+            Write-Host "$tag points to a commit outside main, rebuilding it."
+            gh release delete $tag --cleanup-tag --yes
+          }
+          gh release create $tag dist/SpotifyNotch-win-x64.zip --target $env:GITHUB_SHA --title "SpotifyNotch $tag" --generate-notes
