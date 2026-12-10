@@ -10,7 +10,8 @@
     <AssemblyName>SpotifyNotch</AssemblyName>
     <RootNamespace>SpotifyNotch</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>SpotifyNotch</Product>
     <Description>Dynamic Island style now-playing notch for Spotify on Windows</Description>
   </PropertyGroup>
